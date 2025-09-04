@@ -1,0 +1,33 @@
+🎨 Colores oficiales de Spotify
+
+Según su brand guidelines:
+
+Verde Spotify:
+
+Hex: #1DB954
+
+RGB: 29, 185, 84
+
+Negro principal:
+
+Hex: #191414
+
+RGB: 25, 20, 20
+
+Blanco (para texto/contraste):
+
+Hex: #FFFFFF
+
+Gris oscuro (backgrounds secundarios):
+
+Hex: #121212
+
+👉 Una paleta mínima para tu clon podría ser:
+
+Fondo → #121212
+
+Header/Nav → #191414
+
+Botones principales → #1DB954
+
+Texto → blanco/gris claro

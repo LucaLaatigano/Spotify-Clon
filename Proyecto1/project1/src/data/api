@@ -1,0 +1,163 @@
+Perfecto 👌 te hago un desglose claro de qué información devuelve cada API, para que sepas bien cuál usar en tu **clon de Spotify** según lo que necesites.
+
+---
+
+## 🎵 1. **Spotify Web API**
+
+👉 [Documentación oficial](https://developer.spotify.com/documentation/web-api)
+
+### Información que te devuelve:
+
+* **Álbumes**
+
+  * Nombre del álbum.
+  * Imágenes en distintas resoluciones.
+  * Fecha de lanzamiento.
+  * Tipo (álbum, single, compilación).
+  * Lista de canciones (tracks).
+
+* **Canciones (tracks)**
+
+  * Nombre de la canción.
+  * Artistas relacionados.
+  * Duración en milisegundos.
+  * Popularidad (ranking interno de Spotify).
+  * URL de preview (`preview_url`) → 30 segundos de audio (cuando está disponible).
+  * IDs para abrir en Spotify oficial.
+
+* **Playlists (ejemplo: Top 50 Global)**
+
+  * Nombre de la playlist.
+  * Descripción.
+  * Imágenes de portada.
+  * Lista de tracks con toda la info anterior.
+
+⚠️ Limitación: ya no todas las canciones tienen `preview_url` disponible (depende de acuerdos de licencias).
+
+---
+
+## 🎶 2. **SoundCloud API**
+
+👉 [Documentación oficial](https://developers.soundcloud.com/docs/api/guide)
+
+### Información que te devuelve:
+
+* **Pistas (tracks)**
+
+  * Título.
+  * Usuario/creador.
+  * Género, etiquetas.
+  * Duración completa.
+  * Estado de reproducción:
+
+    * `playable` → podés reproducir la pista entera.
+    * `preview` → solo un fragmento.
+    * `blocked` → solo metadata, no audio.
+  * URL de streaming (cuando está habilitado).
+
+* **Playlists**
+
+  * Nombre.
+  * Lista de pistas incluidas.
+  * Imágenes.
+  * Metadata básica de cada canción.
+
+* **Usuarios/creadores**
+
+  * Nombre.
+  * Bio.
+  * Seguidores.
+
+👉 Ventaja: en muchos casos te deja reproducir **la canción entera**, no solo preview.
+
+---
+
+## 🎧 3. **Apple Music Charts API**
+
+👉 [Documentación oficial](https://developer.apple.com/documentation/applemusicapi/charts)
+
+### Información que te devuelve:
+
+* **Charts (rankings)**
+
+  * Top canciones y álbumes por región o a nivel mundial.
+  * Nombre del artista.
+  * Nombre del álbum o track.
+  * Carátula del álbum en diferentes tamaños.
+  * Ranking (posición).
+
+⚠️ Limitación: **no te da audio** (no hay preview). Solo metadata.
+
+---
+
+## 📊 4. **Last.fm API**
+
+👉 [Documentación oficial](https://www.last.fm/api)
+
+### Información que te devuelve:
+
+* **Top charts globales o por país**
+
+  * Canciones más escuchadas.
+  * Álbumes más escuchados.
+  * Artistas más escuchados.
+
+* **Canciones/álbumes/artistas**
+
+  * Nombre.
+  * Imágenes (si hay).
+  * Tags (géneros).
+  * Número de reproducciones (scrobbles).
+
+⚠️ Limitación: **no hay audio**, solo metadata y estadísticas.
+
+---
+
+## 🎼 5. **MusicBrainz API**
+
+👉 [Documentación oficial](https://musicbrainz.org/doc/MusicBrainz_API)
+
+### Información que te devuelve:
+
+* **Artistas**
+
+  * Nombre.
+  * Alias.
+  * Fechas de actividad.
+
+* **Álbumes**
+
+  * Nombre.
+  * Fecha de lanzamiento.
+  * Tracklist.
+
+* **Canciones**
+
+  * Nombre.
+  * Duración.
+
+⚠️ Limitación: **no hay audio ni carátulas directamente** (aunque podés combinarlo con **Cover Art Archive**).
+
+---
+
+## 📌 Resumen práctico
+
+| API             | Te da Álbumes | Top 50/Charts                        | Preview de Audio           | Canción completa | Ideal para...                                  |
+| --------------- | ------------- | ------------------------------------ | -------------------------- | ---------------- | ---------------------------------------------- |
+| **Spotify**     | ✅ Sí          | ✅ Sí                                 | ⚠️ Sí (30 seg, no siempre) | ❌ No             | UI realista, charts globales                   |
+| **SoundCloud**  | ✅ Sí          | ⚠️ Playlists pero no charts globales | ✅ Sí                       | ✅ A veces        | Reproducir música entera, proyectos más libres |
+| **Apple Music** | ✅ Sí          | ✅ Sí (charts globales y por país)    | ❌ No                       | ❌ No             | Mostrar rankings oficiales                     |
+| **Last.fm**     | ✅ Sí          | ✅ Sí                                 | ❌ No                       | ❌ No             | Datos estadísticos, enriquecer UI              |
+| **MusicBrainz** | ✅ Sí          | ❌ No directo                         | ❌ No                       | ❌ No             | Base de datos libre, metadata extensa          |
+
+---
+
+⚡ Entonces para tu **clon de Spotify** donde querés:
+
+* **Top 50 Global** → **Spotify Web API** o **Apple Music Charts**.
+* **Preview de sonido** → **Spotify Web API** (`preview_url`) o mejor **SoundCloud** (porque a veces permite pista entera).
+* **Álbumes con metadata** → Spotify, SoundCloud o Last.fm (si no necesitás audio).
+
+---
+
+👉 ¿Querés que te arme un ejemplo de **flujo de datos** (qué endpoint usar primero, cómo sacar el top 50 y luego la preview del audio) usando la API de **Spotify**?
