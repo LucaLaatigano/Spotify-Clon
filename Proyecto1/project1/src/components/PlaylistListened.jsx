@@ -7,7 +7,7 @@ function Playlists(){
         {src: "src", name: "DATA"},
         {src: "src1", name: "Cosas que no te dije"},
         {src: "src2", name: "PRIMERA MUSA"},
-        {src: "src3", name: "ETX (RMX)"},
+        {src: "src3", name: "ETA (RMX)"},
         {src: "src4", name: "Yo"},
         {src: "src5", name: "Primer Dia de Clases"},
         {src: "src5", name: "MICRODOSIS"},
@@ -17,13 +17,13 @@ function Playlists(){
 
 
     return(
-        <div className={styles.wrraper}>
-            {albums.map((album, index)=>{
+        <div className={styles.wrrapper}>
+            {albums.map((albumSong, index)=>{
                 return(
                     <div key={index} className={styles.album} >
-                        <img src={album.src} alt={album.src} className={styles.image} />
+                        <img src={albumSong.src} alt={albumSong.src} className={styles.image} />
                         <h3 className={styles.name}>
-                            {album.name}
+                            {albumSong.name}
                         </h3>
                     </div>
                 )

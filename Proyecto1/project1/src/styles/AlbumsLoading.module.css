@@ -1,0 +1,36 @@
+.wrrapper{
+    display: flex;
+    margin-top: 40px;
+    width: 1300px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.album{
+    width: 150px;
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+}
+
+.image{
+    width: 50px;
+    height: 50px;
+}
+.name{
+    font-size: 18px;
+    color: #FFFFFF;
+}
+.artist{
+    width: 150px;
+    height: 170px;
+    display: flex;
+    border: 40%;
+    flex-direction: column;
+    background-color: black;
+}
+.album:hover{
+    transform: scale(1.05);
+    background-color: #121212;
+}
